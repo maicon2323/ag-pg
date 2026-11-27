@@ -1,0 +1,9 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#facc15"/>
+  <path d="M110 410V115Q110 85 140 85H280Q310 85 310 115V410H110Z" fill="#171717"/>
+  <rect x="145" y="120" width="130" height="95" rx="12" fill="#facc15"/>
+  <path d="M310 155L360 190V320Q360 345 385 345Q410 345 410 320V210L380 180" fill="none" stroke="#171717" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M210 245C190 285 165 310 165 340A45 45 0 0 0 255 340C255 310 230 285 210 245Z" fill="#facc15"/>
+  <path d="M85 410H335" stroke="#171717" stroke-width="25" stroke-linecap="round"/>
+</svg>

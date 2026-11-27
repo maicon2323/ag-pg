@@ -111,7 +111,30 @@
 </div>
 
 
-<script src="../js/convert.js">
+
+<script src="../js/convert.js"></script>
+
+<!-- Ativação do aplicativo -->
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("../../service-worker.js")
+                .then(registro => {
+                    console.log(
+                        "Aplicativo ativado!",
+                        registro.scope
+                    );
+                })
+                .catch(erro => {
+                    console.error(
+                        "Erro ao ativar o aplicativo:",
+                        erro
+                    );
+                });
+        });
+    }
 </script>
+
 </body>
 </html>
+

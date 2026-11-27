@@ -115,25 +115,37 @@
 <script src="../js/convert.js"></script>
 
 <!-- Ativação do aplicativo -->
+
 <script>
-    if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-            navigator.serviceWorker.register("../../service-worker.js")
-                .then(registro => {
-                    console.log(
-                        "Aplicativo ativado!",
-                        registro.scope
-                    );
-                })
-                .catch(erro => {
-                    console.error(
-                        "Erro ao ativar o aplicativo:",
-                        erro
-                    );
-                });
-        });
-    }
+if ("serviceWorker" in navigator) {
+    let atualizando = false;
+
+    navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+            if (!atualizando) {
+                atualizando = true;
+                window.location.reload();
+            }
+        }
+    );
+
+    window.addEventListener("load", async () => {
+        try {
+            const registro = await navigator.serviceWorker.register(
+                "../../service-worker.js"
+            );
+
+            await registro.update();
+
+            console.log("Aplicativo atualizado!");
+        } catch (erro) {
+            console.error("Erro ao atualizar:", erro);
+        }
+    });
+}
 </script>
+
 
 </body>
 </html>

@@ -1,6 +1,69 @@
-body{
-    font-size: 1.2rem;
+
+/* =====================================
+   VARIÁVEIS DOS TEMAS
+===================================== */
+
+:root {
+    color-scheme: light;
+
+    --fundo: #f4f5f7;
+    --cartao: #ffffff;
+    --texto: #333333;
+    --texto-secundario: #555555;
+    --borda: #cccccc;
+
+    --destaque: #0056b3;
+    --botao: #007bff;
+    --botao-hover: #0056b3;
+
+    --resultado-fundo: #eef5ff;
+    --resultado-titulo: #0056b3;
+
+    --sombra: #00000015;
 }
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --fundo: #171717;
+    --cartao: #242424;
+    --texto: #eeeeee;
+    --texto-secundario: #cccccc;
+    --borda: #484848;
+
+    --destaque: #facc15;
+    --botao: #d6a900;
+    --botao-hover: #facc15;
+
+    --resultado-fundo: #303030;
+    --resultado-titulo: #facc15;
+
+    --sombra: #00000050;
+}
+
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 10px;
+    font-size: 1.2rem;
+    font-family: Arial, sans-serif;
+
+    background-color: var(--fundo);
+    color: var(--texto);
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
 .divisor {
     width: 50%;
     height: 100px;
@@ -12,7 +75,6 @@ body{
     position: relative;
     margin: 20px auto;
     padding: 0;
-
 }
 
 #principal--ttl {
@@ -20,51 +82,96 @@ body{
     text-align: center;
 }
 
-#voltar-btn {
+
+/* =====================================
+   BOTÃO DO TEMA
+===================================== */
+
+.theme-toggle {
     position: absolute;
-    top: 5px;
-    left: 5px;
+    right: 0;
+
+    padding: 10px 14px;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    background-color: var(--cartao);
+    color: var(--texto);
+
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    transition: 0.2s ease;
 }
 
-.btn:hover {
-    background-color: #0056b3;
-    transition: background-color 0.3s ease;
+.theme-toggle:hover {
+    border-color: var(--destaque);
+    transform: scale(1.03);
 }
+
+
+/* =====================================
+   BOTÕES
+===================================== */
 
 .btn {
     padding: 10px 20px;
     margin: 5px;
+
     font-size: 1rem;
     cursor: pointer;
-    border: 1px solid black;
+
+    border: 1px solid transparent;
     border-radius: 5px;
-    background-color: #007bff;
-    color: white;
+
+    background-color: var(--botao);
+    color: #ffffff;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--botao-hover);
+    transform: translateY(-1px);
 }
 
 #conversor--div {
     width: 90%;
     max-width: 450px;
     height: auto;
-    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 18px;
 
-    background-color: #ffffff;
+    background-color: var(--cartao);
+
     padding: 25px;
     margin: 30px auto;
+
     border-radius: 12px;
-    box-shadow: 0 4px 15px #00000015;
+    box-shadow: 0 4px 15px var(--sombra);
 }
+
+
+/* =====================================
+   TÍTULOS
+===================================== */
 
 #conversor--div h2 {
     text-align: center;
     margin: 0;
-    color: #333333;
+    color: var(--texto);
 }
+
+
+/* =====================================
+   CAMPOS
+===================================== */
 
 .campo {
     display: flex;
@@ -74,18 +181,32 @@ body{
 
 .campo label {
     font-weight: bold;
-    color: #333333;
+    color: var(--texto);
 }
 
 .campo input,
-.campo select {
+.campo select,
+#ads {
     width: 100%;
-    box-sizing: border-box;
+
     padding: 12px;
-    border: 1px solid #cccccc;
+
+    border: 1px solid var(--borda);
     border-radius: 6px;
+
     font-size: 1rem;
+
+    background-color: var(--fundo);
+    color: var(--texto);
 }
+
+.campo input:focus,
+.campo select:focus,
+#ads:focus {
+    outline: 2px solid var(--destaque);
+    outline-offset: 1px;
+}
+
 .sub-campo {
     display: flex;
     flex-direction: row;
@@ -94,9 +215,14 @@ body{
 
 .sub-campo input {
     width: 20%;
-    color: #333333;
+    color: var(--texto);
     align-self: center;
 }
+
+
+/* =====================================
+   OPÇÕES DO ARLA
+===================================== */
 
 .resArla {
     display: flex;
@@ -112,98 +238,119 @@ body{
 }
 
 .resArla input {
-    accent-color: #2196f3;
+    accent-color: var(--botao);
     cursor: pointer;
 }
+
+
+/* =====================================
+   TIPO DE COMBUSTÍVEL
+===================================== */
 
 #tipo-combustivel {
     display: flex;
     flex-direction: row;
     gap: 7px;
     align-items: center;
-    background-color: #f0f0f0;
+
+    background-color: var(--resultado-fundo);
     padding: 8px;
     border-radius: 6px;
 }
 
-#ads {
-    width: 80%;
-    box-sizing: border-box;
-    padding: 12px;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
-    font-size: 1rem;
-}
 
-#converter-btn {
-    width: 100%;
-    padding: 12px;
-}
+/* =====================================
+   BOTÕES DE AÇÃO
+===================================== */
+
+#converter-btn,
 #add {
     width: 100%;
     padding: 12px;
 }
 
+
+/* =====================================
+   RESULTADOS
+===================================== */
+
 #resultado--div {
     padding: 15px;
-    background-color: #eef5ff;
+
+    background-color: var(--resultado-fundo);
     border-radius: 8px;
+
     overflow-wrap: anywhere;
 }
 
 #resultado--div h3 {
     margin: 0 0 8px;
-    color: #0056b3;
+    color: var(--resultado-titulo);
     font-size: 1.5rem;
 }
 
-#resultado {
-    margin: 0;
-    color: #333333;
-    font-size: 2rem;
-}
+#resultado,
 #arla {
     margin: 0;
-    color: #333333;
+    color: var(--texto);
     font-size: 2rem;
 }
 
-#total{
+#total {
     padding: 15px;
-    background-color: #eef5ff;
+
+    background-color: var(--resultado-fundo);
     border-radius: 8px;
+
     overflow-wrap: anywhere;
     font-size: 2rem;
 }
 
 #total h3 {
     margin: 0 0 8px;
-    color: #0056b3;
+    color: var(--resultado-titulo);
     font-size: 1.5rem;
 }
 
 #total--valor {
     margin: 0;
-    color: #333333;
+    color: var(--texto);
 }
+
+
+/* =====================================
+   RELATÓRIO
+===================================== */
 
 #relatorio {
     display: flex;
     flex-direction: column;
     align-items: center;
+
     padding: 15px;
     border-radius: 8px;
-    background-color: #eef5ff;
+
+    background-color: var(--resultado-fundo);
+    color: var(--texto);
+
+    overflow-wrap: anywhere;
+    text-align: center;
 }
-#relatorio h2{
-    color: #0056b3;
+
+#relatorio h2,
+#relatorio h3 {
+    color: var(--resultado-titulo);
 }
-#relatorio h3{
-    color: #0250a3;
+
+#lista-produtos {
+    width: 100%;
 }
 
 
-/* BOTÃO REMOVER PRODUTO */
+/* =====================================
+   BOTÃO REMOVER PRODUTO
+===================================== */
+
 .btn-remover {
     background-color: #e53935;
     color: white;
@@ -219,17 +366,59 @@ body{
 
     cursor: pointer;
 
-    transition: background-color 0.2s ease,
-                transform 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
-/* Efeito ao passar o mouse */
 .btn-remover:hover {
     background-color: #c62828;
     transform: scale(1.05);
 }
 
-/* Efeito ao clicar */
 .btn-remover:active {
     transform: scale(0.95);
+}
+
+
+/* =====================================
+   CELULAR
+===================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 1rem;
+        padding: 5px;
+    }
+
+    .divisor {
+        width: 100%;
+    }
+
+    #principal--div {
+        height: auto;
+        min-height: 100px;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 0;
+    }
+
+    #principal--ttl {
+        font-size: 1.7rem;
+    }
+
+    .theme-toggle {
+        position: static;
+        margin-top: 10px;
+        padding: 7px 10px;
+        font-size: 0.8rem;
+    }
+
+    #conversor--div {
+        width: 100%;
+        padding: 18px;
+        margin: 15px auto;
+    }
+
 }

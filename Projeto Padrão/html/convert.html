@@ -1,152 +1,242 @@
+
 <!DOCTYPE html>
-<html lang="PT-BR">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-         <!-- Configuração do aplicativo -->
+
+    <!-- Configuração do aplicativo definitivo -->
     <link rel="manifest" href="../../manifest.json">
     <meta name="theme-color" content="#facc15">
-    
+
     <link rel="stylesheet" href="../css/convert.css">
     <title>Conversor</title>
+
+    <!-- Aplicar o tema salvo antes de mostrar a página -->
+    <script>
+        try {
+            const temaSalvo = localStorage.getItem("tema-conversor");
+
+            if (temaSalvo === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch (erro) {
+            console.log("Não foi possível recuperar o tema.");
+        }
+    </script>
 </head>
+
 <body>
+
     <div class="divisor" id="principal--div">
         <h1 class="titulo" id="principal--ttl">Conversor</h1>
+
+        <button
+            type="button"
+            id="tema-btn"
+            class="theme-toggle"
+            aria-label="Ativar modo escuro"
+            aria-pressed="false"
+        >
+            🌙 Modo escuro
+        </button>
     </div>
 
+    <div class="divisor" id="conversor--div">
 
-<div class="divisor" id="conversor--div">
+        <h2>Conversão de combustível</h2>
 
-    <h2>Conversão de combustível</h2>
+        <div class="campo">
+            <label for="valor">Valor:</label>
 
-    <div class="campo">
-        <label for="valor">Valor:</label>
-        <input
-            type="number"
-            id="valor"
-            placeholder="Digite o valor:"
-            step="any"
-        >
-
-    </div>
-    <div class="campo">
-        <label for="arlas">Valor em litros do arla:</label>
-        <input
-            type="number"
-            id="arlas"
-            placeholder="Arla:"
-            step="any"
-        >
-        <div class="resArla">
-            <label>
-                <input type="radio" name="mArla" value="junto" checked>
-                junto
-            </label>
-
-            <label>
-                <input type="radio" name="mArla" value="separado">
-                separado
-            </label>
+            <input
+                type="number"
+                id="valor"
+                placeholder="Digite o valor:"
+                step="any"
+            >
         </div>
-    </div>
 
-    <div class="campo">
-        <label for="para">Combustível de destino:</label>
-        <select id="para">
-            <option value="">carregando combustíveis</option>
-        </select>
-    <label for="ads" >Adicionar itens:</label>
-        <div class="sub-campo">
-            <select id="ads">
-                <option value="">carregando produtos</option>
+        <div class="campo">
+            <label for="arlas">Valor em litros do arla:</label>
+
+            <input
+                type="number"
+                id="arlas"
+                placeholder="Arla:"
+                step="any"
+            >
+
+            <div class="resArla">
+                <label>
+                    <input type="radio" name="mArla" value="junto" checked>
+                    junto
+                </label>
+
+                <label>
+                    <input type="radio" name="mArla" value="separado">
+                    separado
+                </label>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label for="para">Combustível de destino:</label>
+
+            <select id="para">
+                <option value="">carregando combustíveis</option>
             </select>
-            <input type="number" id="quantidade" placeholder="QTD" >
+
+            <label for="ads">Adicionar itens:</label>
+
+            <div class="sub-campo">
+                <select id="ads">
+                    <option value="">carregando produtos</option>
+                </select>
+
+                <input
+                    type="number"
+                    id="quantidade"
+                    placeholder="QTD"
+                >
+            </div>
         </div>
 
-    </div>
-    
-    <button class="btn" id="add">adicionar</button>
-    <button class="btn" id="converter-btn">
-        Converter
-    </button>
-    <div id="total">
-        <h3>Total</h3>
-        <p id="total--valor">O valor total aparecerá aqui.</p>
-    </div>
-    <div id="resultado--div">
-        <h3>Resultado</h3>
-        <p id="resultado">O resultado em litros aparecerá aqui.</p>
-        <hr>
-        <p id="arla">o resultado do arla aparecerá aqui</p>
-    </div>
+        <button class="btn" id="add">Adicionar</button>
 
-    <section id="relatorio">
-        <h2>Relatório do abastecimento</h2>
+        <button class="btn" id="converter-btn">
+            Converter
+        </button>
 
-        <p id="relatorio-abastecimento">
-            Abastecimento: R$ 0,00
-        </p>
-
-        <h3>Produtos adicionados</h3>
-
-        <div id="lista-produtos">
-            Nenhum produto adicionado.
+        <div id="total">
+            <h3>Total</h3>
+            <p id="total--valor">O valor total aparecerá aqui.</p>
         </div>
 
-        <p id="relatorio-produtos">
-            Total dos produtos: R$ 0,00
-        </p>
+        <div id="resultado--div">
+            <h3>Resultado</h3>
+            <p id="resultado">O resultado em litros aparecerá aqui.</p>
+            <hr>
+            <p id="arla">O resultado do arla aparecerá aqui</p>
+        </div>
 
-        <h3>resultado do arla</h3>
-        <p id="relatorio-arla"> Total gasto em arla: R$ 0,00 </p>
+        <section id="relatorio">
+            <h2>Relatório do abastecimento</h2>
 
-        <h3 id="relatorio-total">
-            Total geral: R$ 0,00
-        </h3>
-    </section>
+            <p id="relatorio-abastecimento">
+                Abastecimento: R$ 0,00
+            </p>
 
+            <h3>Produtos adicionados</h3>
 
-</div>
+            <div id="lista-produtos">
+                Nenhum produto adicionado.
+            </div>
 
+            <p id="relatorio-produtos">
+                Total dos produtos: R$ 0,00
+            </p>
 
+            <h3>Resultado do arla</h3>
 
-<script src="../js/convert.js"></script>
+            <p id="relatorio-arla">
+                Total gasto em arla: R$ 0,00
+            </p>
 
-<!-- Ativação do aplicativo -->
+            <h3 id="relatorio-total">
+                Total geral: R$ 0,00
+            </h3>
+        </section>
 
-<script>
-if ("serviceWorker" in navigator) {
-    let atualizando = false;
+    </div>
 
-    navigator.serviceWorker.addEventListener(
-        "controllerchange",
-        () => {
-            if (!atualizando) {
-                atualizando = true;
-                window.location.reload();
-            }
-        }
-    );
+    <script src="../js/convert.js"></script>
 
-    window.addEventListener("load", async () => {
-        try {
-            const registro = await navigator.serviceWorker.register(
-                "../../service-worker.js"
+    <!-- Alternância entre modo claro e escuro -->
+    <script>
+        const temaBtn = document.getElementById("tema-btn");
+        const temaMeta = document.querySelector('meta[name="theme-color"]');
+
+        function atualizarBotaoTema() {
+            const modoEscuro =
+                document.documentElement.dataset.theme === "dark";
+
+            temaBtn.textContent = modoEscuro
+                ? "☀️ Modo claro"
+                : "🌙 Modo escuro";
+
+            temaBtn.setAttribute("aria-pressed", modoEscuro);
+
+            temaBtn.setAttribute(
+                "aria-label",
+                modoEscuro ? "Ativar modo claro" : "Ativar modo escuro"
             );
 
-            await registro.update();
-
-            console.log("Aplicativo atualizado!");
-        } catch (erro) {
-            console.error("Erro ao atualizar:", erro);
+            temaMeta.setAttribute(
+                "content",
+                modoEscuro ? "#171717" : "#facc15"
+            );
         }
-    });
-}
-</script>
 
+        atualizarBotaoTema();
+
+        temaBtn.addEventListener("click", () => {
+            const modoEscuro =
+                document.documentElement.dataset.theme !== "dark";
+
+            if (modoEscuro) {
+                document.documentElement.dataset.theme = "dark";
+            } else {
+                delete document.documentElement.dataset.theme;
+            }
+
+            try {
+                localStorage.setItem(
+                    "tema-conversor",
+                    modoEscuro ? "dark" : "light"
+                );
+            } catch (erro) {
+                console.log("Não foi possível salvar o tema.");
+            }
+
+            atualizarBotaoTema();
+        });
+    </script>
+
+    <!-- Ativação e atualização do aplicativo -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            let atualizando = false;
+
+            navigator.serviceWorker.addEventListener(
+                "controllerchange",
+                () => {
+                    if (!atualizando) {
+                        atualizando = true;
+                        window.location.reload();
+                    }
+                }
+            );
+
+            window.addEventListener("load", async () => {
+                try {
+                    const registro =
+                        await navigator.serviceWorker.register(
+                            "../../service-worker.js"
+                        );
+
+                    await registro.update();
+
+                    console.log("Aplicativo atualizado!");
+                } catch (erro) {
+                    console.error(
+                        "Erro ao atualizar:",
+                        erro
+                    );
+                }
+            });
+        }
+    </script>
 
 </body>
 </html>
-

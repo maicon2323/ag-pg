@@ -50,7 +50,7 @@
     { "id": "suco-lata", "nome": "Suco Lata", "preco": 5.00 },
     { "id": "suco-garrafa", "nome": "Suco Garrafa", "preco": 5.00 },
     { "id": "51-ice", "nome": "51 Ice", "preco": 9.00 },
-    { "id": "germania", "nome": "Germânia", "preco": 11.00 }
+    { "id": "germania", "nome": "Germânia", "preco": 11.00 },
     { "id": "teste", "nome": "teste", "preco": 81.00 }
   ]
 }

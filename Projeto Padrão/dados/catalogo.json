@@ -1,0 +1,55 @@
+
+{
+  "combustiveis": [
+    {
+      "id": "s10",
+      "nome": "Diesel S10",
+      "preco": 7.29
+    },
+    {
+      "id": "s500",
+      "nome": "Diesel S500",
+      "preco": 6.79
+    },
+    {
+      "id": "gasolina",
+      "nome": "Gasolina",
+      "preco": 6.29
+    },
+    {
+      "id": "etanol",
+      "nome": "Etanol",
+      "preco": 3.99
+    },
+    {
+      "id": "gasolina-aditivada",
+      "nome": "Gasolina Aditivada",
+      "preco": 6.49
+    }
+  ],
+  "produtos": [
+    { "id": "agua-pequena", "nome": "Água Pequena", "preco": 2.50 },
+    { "id": "agua-grande", "nome": "Água Grande", "preco": 5.00 },
+    { "id": "gatorade", "nome": "Gatorade", "preco": 7.00 },
+    { "id": "coca-cola-2l", "nome": "Coca-Cola 2L", "preco": 15.00 },
+    { "id": "refri-600ml", "nome": "Refri 600ml", "preco": 7.00 },
+    { "id": "refri-lata", "nome": "Refri Lata", "preco": 5.00 },
+    { "id": "sukita", "nome": "Sukita", "preco": 8.00 },
+    { "id": "cerveja", "nome": "Cerveja", "preco": 5.50 },
+    { "id": "cerveja-latao", "nome": "Cerveja Latão", "preco": 6.50 },
+    { "id": "original", "nome": "Original", "preco": 6.00 },
+    { "id": "guaraviton", "nome": "Guaraviton", "preco": 5.00 },
+    { "id": "energetico", "nome": "Energético", "preco": 13.00 },
+    { "id": "carvao", "nome": "Carvão", "preco": 20.00 },
+    { "id": "gelo", "nome": "Gelo", "preco": 13.00 },
+    { "id": "tonica", "nome": "Tônica", "preco": 5.00 },
+    { "id": "citrus", "nome": "Citrus", "preco": 5.00 },
+    { "id": "agua-coco", "nome": "Água de Coco", "preco": 4.00 },
+    { "id": "h2oh", "nome": "H2OH", "preco": 5.00 },
+    { "id": "todinho", "nome": "Todinho", "preco": 3.00 },
+    { "id": "suco-lata", "nome": "Suco Lata", "preco": 5.00 },
+    { "id": "suco-garrafa", "nome": "Suco Garrafa", "preco": 5.00 },
+    { "id": "51-ice", "nome": "51 Ice", "preco": 9.00 },
+    { "id": "germania", "nome": "Germânia", "preco": 11.00 }
+  ]
+}

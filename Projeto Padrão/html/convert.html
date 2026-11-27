@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/convert.css">
+    <title>Conversor</title>
+</head>
+<body>
+    <div class="divisor" id="principal--div">
+        <h1 class="titulo" id="principal--ttl">Conversor</h1>
+    </div>
+
+
+<div class="divisor" id="conversor--div">
+
+    <h2>Conversão de combustível</h2>
+
+    <div class="campo">
+        <label for="valor">Valor:</label>
+        <input
+            type="number"
+            id="valor"
+            placeholder="Digite o valor:"
+            step="any"
+        >
+
+    </div>
+    <div class="campo">
+        <label for="arlas">Valor em litros do arla:</label>
+        <input
+            type="number"
+            id="arlas"
+            placeholder="Arla:"
+            step="any"
+        >
+        <div class="resArla">
+            <label>
+                <input type="radio" name="mArla" value="junto" checked>
+                junto
+            </label>
+
+            <label>
+                <input type="radio" name="mArla" value="separado">
+                separado
+            </label>
+        </div>
+    </div>
+
+    <div class="campo">
+        <label for="para">Combustível de destino:</label>
+        <select id="para">
+            <option value="">carregando combustíveis</option>
+        </select>
+    <label for="ads" >Adicionar itens:</label>
+        <div class="sub-campo">
+            <select id="ads">
+                <option value="">carregando produtos</option>
+            </select>
+            <input type="number" id="quantidade" placeholder="QTD" >
+        </div>
+
+    </div>
+    
+    <button class="btn" id="add">adicionar</button>
+    <button class="btn" id="converter-btn">
+        Converter
+    </button>
+    <div id="total">
+        <h3>Total</h3>
+        <p id="total--valor">O valor total aparecerá aqui.</p>
+    </div>
+    <div id="resultado--div">
+        <h3>Resultado</h3>
+        <p id="resultado">O resultado em litros aparecerá aqui.</p>
+        <hr>
+        <p id="arla">o resultado do arla aparecerá aqui</p>
+    </div>
+
+    <section id="relatorio">
+        <h2>Relatório do abastecimento</h2>
+
+        <p id="relatorio-abastecimento">
+            Abastecimento: R$ 0,00
+        </p>
+
+        <h3>Produtos adicionados</h3>
+
+        <div id="lista-produtos">
+            Nenhum produto adicionado.
+        </div>
+
+        <p id="relatorio-produtos">
+            Total dos produtos: R$ 0,00
+        </p>
+
+        <h3>resultado do arla</h3>
+        <p id="relatorio-arla"> Total gasto em arla: R$ 0,00 </p>
+
+        <h3 id="relatorio-total">
+            Total geral: R$ 0,00
+        </h3>
+    </section>
+
+
+</div>
+
+
+<script src="../js/convert.js">
+</script>
+</body>
+</html>

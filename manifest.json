@@ -1,0 +1,19 @@
+
+{
+  "name": "Conversor do Posto",
+  "short_name": "Conversor",
+  "description": "Calculadora de abastecimento e produtos.",
+  "start_url": "/ag-pg/Projeto%20Padr%C3%A3o/html/convert.html",
+  "scope": "/ag-pg/",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#facc15",
+  "icons": [
+    {
+      "src": "/ag-pg/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

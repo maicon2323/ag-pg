@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "conversor-posto-v3";
+const CACHE_NAME = "conversor-posto-v4";
 
 const ARQUIVOS = [
     "./",
